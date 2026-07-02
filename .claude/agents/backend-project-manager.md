@@ -81,16 +81,21 @@ Symfony 7 / PHP 8.3 — DDD + CQRS + Event Sourcing + Hexagonal Architecture.
 
 ### Layer structure per bounded context
 ```
-Domain/         — Entity, ValueObject, Event, Exception, Repository/, Port/
+Domain/         — Entity, ValueObject, Event, Exception, Repository/, Port/, Service/, Specification/, Policy/
 Application/    — Command/, Query/, Handler/, Saga/
-Infrastructure/ — Repository/, Query/, ApiPlatform/
+Infrastructure/ — Repository/, Query/, Projection/, ApiPlatform/
 ```
+Not every context has every directory (e.g. `Notification` is read-only: Port + Query + Handler, no write side).
 
 ### Key conventions
 - Write ports: `Domain/Repository/` — interfaces for Aggregate persistence
 - Read ports: `Domain/Port/` — interface + DTO for optimized read queries
+- Domain services: `Domain/Service/` — multi-aggregate domain logic (e.g. `MoneyTransferDomainService`)
+- Specifications: `Domain/Specification/` — composable business rules (interface + `And`/`Or`/`Not` combinators + concrete rules under a subfolder like `Transfer/`)
+- Policies: `Domain/Policy/` — domain policies fronted by an interface port (e.g. `TransferLimitPolicy` / `TransferLimitPolicyInterface`)
 - Repository adapters: `Infrastructure/Repository/` — Doctrine ORM implementations
 - Query adapters: `Infrastructure/Query/` — raw DBAL, no cross-context ORM imports
+- Projections: `Infrastructure/Projection/` — projection handlers + read-model query adapters (e.g. `DoctrineAccountProjectionQuery`)
 - Money: bcmath, never float, 2 decimal precision
 - All docker commands via: `docker compose exec php ...`
 - cs-fix: `make cs-fix`
@@ -116,9 +121,12 @@ Infrastructure/ — Repository/, Query/, ApiPlatform/
 
 ### Cross-context communication
 - Contexts never import each other's Domain classes
-- Cross-context read: raw DBAL in `Infrastructure/Query/` (no ORM entity imports)
-- Cross-context events: Symfony Messenger with `sync://` transport (configurable to async)
+- **Domain events vs Integration events**: domain events (`{Context}/Domain/Event/`) are internal to a context and drive event sourcing. Cross-context communication uses **Integration Events** (Published Language) in `src/Shared/Integration/Event/` — `TransactionCreatedIntegrationEvent`, `TransactionCompletedIntegrationEvent`, `TransactionFailedIntegrationEvent`
+- **Anti-Corruption Layer**: a consuming context reacts only to Integration Events, never to another context's internal domain events. Example: Notification handlers (`src/Notification/Application/Handler/Transaction*NotificationHandler.php`) consume the Transaction Integration Events above and read foreign data through read-only Ports (`NotificationAccountQuery`, `NotificationUserQuery`)
+- Cross-context read: read-only Port (`{Context}/Domain/Port/` interface + DTO) implemented by a raw-DBAL adapter in `Infrastructure/Query/` — no cross-context ORM entity imports
+- Cross-context event delivery: Symfony Messenger with `sync://` transport (configurable to async)
 - Shared value objects only via `src/Shared/Domain/ValueObject/`
+- **When planning multi-context tasks:** never instruct an agent to import another context's Domain classes or subscribe to its internal domain events. Route cross-context reads through Ports and cross-context reactions through Integration Events — violating this breaks the ACL boundary.
 
 ## Persistent Agent Memory
 
