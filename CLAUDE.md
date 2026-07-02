@@ -1,50 +1,11 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code (claude.ai/code) working in this repository. Shared, tool-agnostic guidance (Stack, Project Structure, Verification, Key Domain Rules, Reference) lives in AGENTS.md and is imported below.
 
-## Commands
+@AGENTS.md
 
-All commands run inside Docker via Make. The PHP container is required for all PHP/Symfony operations.
-
-```bash
-make setup          # First-time setup (copies .env, starts containers, installs deps, runs migrations)
-make up / make down # Start/stop containers
-
-# Testing
-make test                # All tests
-make test-unit           # Unit tests only (tests/Unit/)
-make test-integration    # Integration tests only (tests/Integration/)
-make test-coverage       # HTML coverage report in var/coverage/
-
-# Run a single test file or method
-docker compose exec php vendor/bin/phpunit tests/Unit/Account/Domain/Entity/AccountTest.php
-docker compose exec php vendor/bin/phpunit --filter testMethodName
-
-# Code quality
-make cs-fix         # Auto-fix coding standards (php-cs-fixer)
-make phpstan        # Static analysis
-
-# Database
-make migrate        # Run pending migrations
-make db-reset       # Drop + create + migrate
-make fixtures       # Load demo data (admin@fintech.com/admin123, user@fintech.com/user123)
-```
-
-## Architecture
-
-DDD + CQRS + Event Sourcing + Hexagonal Architecture on Symfony 7 / PHP 8.3.
-
-Full reference: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
-
-### Key Domain Rules
-
-- Money arithmetic uses `bcmath` (string-based, 2 decimal precision)
-- One account per user per currency
-- No negative balances; no negative Money amounts
-- Currency must match for all operations on an account
-
-## Agents
-
+## Sub-Agents
+zsh:1: command not found: wq
 Custom agents live in `.claude/agents/`. Use them via the Agent tool with the matching `subagent_type`.
 
 | Agent | Model | Purpose |
@@ -59,20 +20,4 @@ Custom agents live in `.claude/agents/`. Use them via the Agent tool with the ma
 - Plans and task specs: `docs/plans/` and `docs/tasks/`
 - Use `/lt` to list tasks, `/ct` to create, `/dt` to complete, `/cl` to clear completed
 
-## Skill routing
-
-When the user's request matches an available skill, ALWAYS invoke it using the Skill
-tool as your FIRST action. Do NOT answer directly, do NOT use other tools first.
-The skill has specialized workflows that produce better results than ad-hoc answers.
-
-Key routing rules:
-- Product ideas, "is this worth building", brainstorming → invoke office-hours
-- Bugs, errors, "why is this broken", 500 errors → invoke investigate
-- Ship, deploy, push, create PR → invoke ship
-- QA, test the site, find bugs → invoke qa
-- Code review, check my diff → invoke review
-- Update docs after shipping → invoke document-release
-- Weekly retro → invoke retro
-- Design system, brand → invoke design-consultation
-- Visual audit, design polish → invoke design-review
-- Architecture review → invoke plan-eng-review
+> TODO: `/lt` `/ct` `/dt` `/cl` are **not** defined in this project's `.claude/commands/` (that directory does not exist). They resolve to Anton's **global** user commands at `~/.claude/commands/{lt,ct,dt,cl}.md`, so they work locally but are not portable to other contributors. Either vendor them into `.claude/commands/` or note the global dependency here.
