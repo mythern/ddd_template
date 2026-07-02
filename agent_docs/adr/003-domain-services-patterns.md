@@ -148,7 +148,7 @@ Extract rules into Domain Service only. Skip Specification and Policy.
     - DBAL query against transaction table (daily sum + count for account)
 
 **New ADR:**
-16. `docs/architecture/decisions/001-domain-services-patterns.md`
+16. `agent_docs/adr/003-domain-services-patterns.md`
     - First ADR in the project. Future ADRs: 002 (ES migration rationale),
       003 (integration events) can be added retroactively.
 
@@ -238,7 +238,7 @@ interface SpecificationInterface
 PHPDoc `@template T` provides type safety via PHPStan without changing the runtime
 interface. Leaf specs declare `@implements SpecificationInterface<TransferRequest>`.
 
-Each leaf specification also implements a `reason(): string` method (not on the interface)
+Each leaf specification also implements a `reason(): string` method (declared on the interface)
 that the Domain Service uses to build error messages when `isSatisfiedBy()` returns false.
 The composite `AndSpecification` iterates leaves and collects the first failing reason.
 
@@ -331,7 +331,7 @@ N/A ... internal refactor of an existing open-source reference implementation.
 
 ## Next Steps
 
-1. Create ADR (docs/architecture/decisions/001-domain-services-patterns.md)
+1. Create ADR (agent_docs/adr/003-domain-services-patterns.md)
 2. Build SpecificationInterface + composites + leaf specs (TDD)
 3. Build TransferRequest DTO
 4. Build TransferLimitPolicyInterface + implementation (TDD)
