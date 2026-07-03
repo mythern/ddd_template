@@ -52,3 +52,5 @@ Detailed architecture documentation lives in `agent_docs/`:
 - [`agent_docs/event_catalog.md`](agent_docs/event_catalog.md) — domain events per context, integration events (Published Language), event sourcing mechanics, shared event infrastructure
 - [`agent_docs/cqrs_read_write_split.md`](agent_docs/cqrs_read_write_split.md) — API flow, commands/queries/handlers per context, sagas, API Platform adapters, projections
 - [`agent_docs/adr/`](agent_docs/adr/) — architecture decision records
+- [`TODOS.md`](TODOS.md) — deferred decisions and planned follow-ups, updated during feature development
+
