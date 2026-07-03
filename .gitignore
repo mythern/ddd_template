@@ -74,3 +74,4 @@ docker-compose.override.yml
 
 docs/plans/
 docs/tasks/
+CLAUDE.local.md

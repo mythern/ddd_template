@@ -24,7 +24,8 @@ This is a Symfony 7 / PHP 8.3 project using DDD + CQRS + Event Sourcing + Hexago
 - `src/Account/` — financial accounts, deposits, withdrawals, transfers
 - `src/User/` — user management and authentication
 - `src/Transaction/` — transfer saga and transaction records
-- `src/Shared/` — shared kernel (aggregate base, event store, domain event contracts)
+- `src/Notification/` — notification history; an Anti-Corruption Layer that consumes Transaction **Integration Events** (`TransactionCreated`/`Completed`/`Failed`), never Transaction's internal domain events
+- `src/Shared/` — shared kernel (aggregate base, event store, domain event contracts) plus the Published Language Integration Events in `src/Shared/Integration/Event/`
 
 ### Layer Structure (per context)
 ```
@@ -35,16 +36,22 @@ This is a Symfony 7 / PHP 8.3 project using DDD + CQRS + Event Sourcing + Hexago
 │   ├── Event/          # Domain events
 │   ├── Exception/      # Domain exceptions
 │   ├── Repository/     # Write repository interfaces (ports)
-│   └── Port/           # Read-model query interfaces (ports)
+│   ├── Port/           # Read-model query interfaces (ports) + read DTOs
+│   ├── Service/        # Domain services (multi-aggregate logic)
+│   ├── Specification/  # Composable business-rule specifications
+│   └── Policy/         # Domain policies (e.g. transfer limits)
 ├── Application/
 │   ├── Command/        # Write-side commands
 │   ├── Handler/        # Command & query handlers
 │   ├── Query/          # Read-side queries + response DTOs
 │   └── Saga/           # Multi-step orchestrations
 └── Infrastructure/
-    ├── Repository/     # Doctrine implementations (adapters)
+    ├── Repository/     # Doctrine write adapters
+    ├── Query/          # Read-model query adapters (raw DBAL)
+    ├── Projection/     # Projection handlers + projection query adapters
     └── ApiPlatform/    # State processors + providers + DTOs
 ```
+Not every context has every directory — `Service/`, `Specification/`, and `Policy/` are richest in `Account`; `Notification` has no write side at all (Port + Query + Handler only).
 
 ### Key Patterns to Teach
 
@@ -53,8 +60,8 @@ This is a Symfony 7 / PHP 8.3 project using DDD + CQRS + Event Sourcing + Hexago
 - Base class: `src/Shared/Domain/Aggregate/AbstractAggregateRoot.php`
 
 **Value Objects**
-- `src/Account/Domain/ValueObject/Money.php` — immutable, guards invariants
-- `src/Account/Domain/ValueObject/Currency.php` — backed enum
+- `src/Shared/Domain/ValueObject/Money.php` — immutable, guards invariants
+- `src/Shared/Domain/ValueObject/Currency.php` — backed enum
 - `src/User/Domain/ValueObject/Email.php` — self-validating
 
 **Domain Events**
@@ -70,16 +77,32 @@ This is a Symfony 7 / PHP 8.3 project using DDD + CQRS + Event Sourcing + Hexago
 
 **Hexagonal Architecture (Ports & Adapters)**
 - Write port: `src/Account/Domain/Repository/AccountRepositoryInterface.php`
-- Write adapter: `src/Account/Infrastructure/Repository/DoctrineAccountRepository.php`
-- Read port: `src/Account/Domain/Port/AccountReadModelQuery.php`
-- Read adapter: `src/Account/Infrastructure/Repository/DoctrineAccountReadModelQuery.php`
+- Write adapter: `src/Account/Infrastructure/Repository/AccountRepository.php`
+- Read port: `src/Account/Domain/Port/AccountProjectionQuery.php` (+ read DTO `src/Account/Domain/Port/AccountProjectionData.php`)
+- Read adapter: `src/Account/Infrastructure/Projection/DoctrineAccountProjectionQuery.php`
+- A second read port/adapter pair: `src/Account/Domain/Port/TransferActivityQuery.php` (+ DTO `TransferActivityData.php`) → `src/Account/Infrastructure/Query/DoctrineTransferActivityQuery.php`
 
 **Event Store**
 - Interface: `src/Shared/Infrastructure/EventStore/EventStoreInterface.php`
 - Implementation: `src/Shared/Infrastructure/EventStore/DoctrineEventStore.php`
 
+**Domain Services**
+- `src/Account/Domain/Service/MoneyTransferDomainService.php` — cross-aggregate transfer logic that no single aggregate owns
+
+**Specifications (composable business rules)**
+- Contract + combinators: `src/Account/Domain/Specification/SpecificationInterface.php`, `AbstractSpecification.php`, `AndSpecification.php`, `OrSpecification.php`, `NotSpecification.php`
+- Concrete transfer rules: `src/Account/Domain/Specification/Transfer/CurrencyMatchSpecification.php`, `NotSameAccountSpecification.php`, `AmountCurrencyMatchSpecification.php` (evaluated against `src/Account/Domain/Specification/Transfer/TransferRequest.php`)
+
+**Policies**
+- Port: `src/Account/Domain/Policy/TransferLimitPolicyInterface.php`
+- Implementation: `src/Account/Domain/Policy/TransferLimitPolicy.php`
+
 **Sagas**
 - `src/Account/Application/Saga/TransferMoneySaga.php` — orchestrated transfer
+
+**Integration Events (Published Language + Anti-Corruption Layer)**
+- Published Language: `src/Shared/Integration/Event/TransactionCreatedIntegrationEvent.php` (also `TransactionCompletedIntegrationEvent.php`, `TransactionFailedIntegrationEvent.php`)
+- ACL consumers: `src/Notification/Application/Handler/TransactionCreatedNotificationHandler.php` (also `TransactionCompletedNotificationHandler.php`, `TransactionFailedNotificationHandler.php`) — they react to Integration Events and read foreign data through read-only Ports (`src/Notification/Domain/Port/NotificationAccountQuery.php`, `NotificationUserQuery.php`), never importing Account/Transaction/User domain classes
 
 **API Layer**
 - State processor: `src/Account/Infrastructure/ApiPlatform/StateProcessor/`

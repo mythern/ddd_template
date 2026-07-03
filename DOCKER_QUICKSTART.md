@@ -102,7 +102,7 @@ make setup
 
 📖 **Detailed Documentation**: [DOCKER.md](DOCKER.md)
 🔄 **What's New**: [DOCKER_CHANGELOG.md](DOCKER_CHANGELOG.md)
-🏗️ **Architecture**: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+🏗️ **Architecture**: [agent_docs/](agent_docs/) (bounded contexts, event catalog, CQRS split, ADRs)
 
 ## Development Commands
 
