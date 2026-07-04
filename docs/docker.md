@@ -121,4 +121,3 @@ make setup          # fresh containers, deps, migrations
 ```
 
 For API testing (JWT flow, endpoints, event store) see [`api_testing.md`](api_testing.md).
-</content>

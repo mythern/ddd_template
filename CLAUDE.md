@@ -5,7 +5,6 @@ Guidance for Claude Code (claude.ai/code) working in this repository. Shared, to
 @AGENTS.md
 
 ## Sub-Agents
-zsh:1: command not found: wq
 Custom agents live in `.claude/agents/`. Use them via the Agent tool with the matching `subagent_type`.
 
 | Agent | Model | Purpose |

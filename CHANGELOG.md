@@ -8,7 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
-- Consolidated root Docker/API docs into `agent_docs/docker.md` and `agent_docs/api_testing.md`; removed `DOCKER.md`, `DOCKER_QUICKSTART.md`, `DOCKER_CHANGELOG.md`, `API_TESTING.md`
+- Consolidated root Docker/API docs into `docs/docker.md` and `docs/api_testing.md`; removed `DOCKER.md`, `DOCKER_QUICKSTART.md`, `DOCKER_CHANGELOG.md`, `API_TESTING.md`
+- Renamed `agent_docs/` → `docs/`; added `ARCHITECTURE.md` orchestrator and per-bounded-context `src/{Context}/CLAUDE.md` files (auto-loaded local guidance)
 
 ## [1.1.0] - 2026-04-02
 

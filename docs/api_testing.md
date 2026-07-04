@@ -140,4 +140,3 @@ curl -X PUT http://localhost:8028/api/accounts/$ACCOUNT/deposit \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   -d '{"amount":"500.00","currency":"USD"}'
 ```
-</content>
