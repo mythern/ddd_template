@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- Consolidated root Docker/API docs into `agent_docs/docker.md` and `agent_docs/api_testing.md`; removed `DOCKER.md`, `DOCKER_QUICKSTART.md`, `DOCKER_CHANGELOG.md`, `API_TESTING.md`
+
 ## [1.1.0] - 2026-04-02
 
 ### Added

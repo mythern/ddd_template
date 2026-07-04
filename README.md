@@ -57,6 +57,6 @@ Backend must be running first (`make setup`).
 ## Documentation
 
 - Architecture: [bounded contexts](agent_docs/bounded_contexts.md), [event catalog](agent_docs/event_catalog.md), [CQRS read/write split](agent_docs/cqrs_read_write_split.md), [ADRs](agent_docs/adr/)
-- [Docker setup](DOCKER.md) / [Quick start](DOCKER_QUICKSTART.md)
-- [API testing guide](API_TESTING.md)
+- [Docker setup](agent_docs/docker.md)
+- [API testing guide](agent_docs/api_testing.md)
 - [Changelog](CHANGELOG.md)

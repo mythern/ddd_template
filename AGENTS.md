@@ -51,6 +51,8 @@ Detailed architecture documentation lives in `agent_docs/`:
 - [`agent_docs/bounded_contexts.md`](agent_docs/bounded_contexts.md) — layer structure and per-context building blocks (entities, value objects, exceptions, repositories, ports, services, specifications, policies), Shared Kernel non-event structure, cross-cutting infrastructure, UI layer
 - [`agent_docs/event_catalog.md`](agent_docs/event_catalog.md) — domain events per context, integration events (Published Language), event sourcing mechanics, shared event infrastructure
 - [`agent_docs/cqrs_read_write_split.md`](agent_docs/cqrs_read_write_split.md) — API flow, commands/queries/handlers per context, sagas, API Platform adapters, projections
+- [`agent_docs/docker.md`](agent_docs/docker.md) — Docker setup, per-platform quick start, service ports, make/compose commands, Xdebug, backup/restore
+- [`agent_docs/api_testing.md`](agent_docs/api_testing.md) — API testing: JWT auth flow, account endpoints, event store inspection, end-to-end curl example
 - [`agent_docs/adr/`](agent_docs/adr/) — architecture decision records
 - [`TODOS.md`](TODOS.md) — deferred decisions and planned follow-ups, updated during feature development
 
