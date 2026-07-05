@@ -200,31 +200,7 @@ Anti-corruption layer — read-only cross-context access without depending on Us
 
 ---
 
-## Cross-cutting Infrastructure
-
-- `DomainExceptionSubscriber` — maps domain exceptions to HTTP responses (`kernel.exception`, priority 10)
-- `OpenApiJwtDecorator` — injects JWT bearer security scheme into OpenAPI docs
-
----
-
-## UI Layer (`src/UI/`)
-
-Minimal presentation-layer entry points outside bounded contexts.
-
-**`src/UI/Http/`** — HTTP controllers:
-- `HealthController` — `GET /health`, `GET /`
-
-> Console commands live inside each BC's `Infrastructure/Console/` directory (not in `src/UI/`).
-> API endpoints are defined via API Platform in each BC's `Infrastructure/ApiPlatform/`.
-
-**`src/DataFixtures/`** — Doctrine fixtures: `UserFixtures`, `AccountFixtures`, `AppFixtures`
-
----
-
-## Architectural Notes
-
-1. **Transaction events dispatched via Integration Events** — `TransferMoneySaga` creates Transaction domain events, maps them to Integration Events via `IntegrationEventMapper`, and dispatches via Messenger. Notification handlers consume the Integration Events.
-2. **Account context is ES-only** — CRUD Account entity and handlers were removed in Phase 2.5. All Account operations go through the event store.
-3. **User context is CRUD-only** — ES User entity and handlers were removed in Phase 6. Domain events are dispatched via `DomainEventsTrait` + `DoctrineUserRepository`.
-4. **ES read performance** — Account reads use projections (`account_projections` table) for O(1) queries. Projections are updated synchronously on every event via Messenger. Use `app:rebuild-account-projections` to rebuild from event store.
-5. **Messenger configuration** — All event routing uses sync transport. Bus configured with `allow_no_handlers: true` to support events without subscribers yet.
+> Cross-cutting infrastructure (`DomainExceptionSubscriber`, `OpenApiJwtDecorator`),
+> the UI layer (`src/UI/`, `src/DataFixtures/`), and cross-cutting architectural
+> decisions (ES-only Account, CRUD-only User, Integration Events, projections,
+> Messenger config) live in [`../ARCHITECTURE.md`](../ARCHITECTURE.md).

@@ -47,10 +47,14 @@ make phpstan        # Static analysis
 
 ## Reference
 
-Detailed architecture documentation lives in `agent_docs/`:
-- [`agent_docs/bounded_contexts.md`](agent_docs/bounded_contexts.md) — layer structure and per-context building blocks (entities, value objects, exceptions, repositories, ports, services, specifications, policies), Shared Kernel non-event structure, cross-cutting infrastructure, UI layer
-- [`agent_docs/event_catalog.md`](agent_docs/event_catalog.md) — domain events per context, integration events (Published Language), event sourcing mechanics, shared event infrastructure
-- [`agent_docs/cqrs_read_write_split.md`](agent_docs/cqrs_read_write_split.md) — API flow, commands/queries/handlers per context, sagas, API Platform adapters, projections
-- [`agent_docs/adr/`](agent_docs/adr/) — architecture decision records
+**Domain / architecture questions** start at [`ARCHITECTURE.md`](ARCHITECTURE.md)
+— the orchestrator that indexes each bounded context and links the domain
+reference in `docs/` (bounded contexts, event catalog, CQRS split, ADRs). Each
+`src/{Context}/` also has a local `AGENTS.md` (auto-loaded when working in that
+tree via a thin `CLAUDE.md` import) with its essentials and pointers into `docs/`.
+
+**Operational reference:**
+- [`docs/docker.md`](docs/docker.md) — Docker setup, per-platform quick start, service ports, make/compose commands, Xdebug, backup/restore
+- [`docs/api_testing.md`](docs/api_testing.md) — API testing: JWT auth flow, account endpoints, event store inspection, end-to-end curl example
 - [`TODOS.md`](TODOS.md) — deferred decisions and planned follow-ups, updated during feature development
 

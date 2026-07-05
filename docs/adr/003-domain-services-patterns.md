@@ -145,7 +145,7 @@ Extract rules into Domain Service only. Skip Specification and Policy.
     - DBAL query against transaction table (daily sum + count for account)
 
 **New ADR:**
-16. `agent_docs/adr/003-domain-services-patterns.md`
+16. `docs/adr/003-domain-services-patterns.md`
 
 **Modified files:**
 17. `src/Account/Application/Saga/TransferMoneySaga.php`
@@ -322,7 +322,7 @@ class MoneyTransferDomainService
 
 ## Next Steps
 
-1. Create ADR (agent_docs/adr/003-domain-services-patterns.md)
+1. Create ADR (docs/adr/003-domain-services-patterns.md)
 2. Build SpecificationInterface + composites + leaf specs (TDD)
 3. Build TransferRequest DTO
 4. Build TransferLimitPolicyInterface + implementation (TDD)
