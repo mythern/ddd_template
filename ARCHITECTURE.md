@@ -3,9 +3,9 @@
 **Stack:** Symfony 7 / PHP 8.3 · API Platform · Doctrine ORM · Messenger
 **Pattern:** DDD + CQRS + Event Sourcing + Hexagonal Architecture
 
-This file is the orchestrator. Per-context detail lives in a local `CLAUDE.md`
-inside each `src/{Context}/` (auto-loaded when working in that tree); exhaustive
-reference lives in [`docs/`](docs/).
+This file is the orchestrator. Per-context detail lives in a local `AGENTS.md`
+inside each `src/{Context}/` (auto-loaded when working in that tree via a thin
+`CLAUDE.md` import); exhaustive reference lives in [`docs/`](docs/).
 
 ## Layer Structure
 
@@ -21,13 +21,13 @@ Full directory template → [`docs/bounded_contexts.md`](docs/bounded_contexts.m
 
 ## Bounded Contexts
 
-Each has a local `CLAUDE.md` with its essentials and pointers into `docs/`:
+Each has a local `AGENTS.md` with its essentials and pointers into `docs/`:
 
-- **Account** (Event Sourced) — balances, deposit/withdraw/transfer, currency rules → [`src/Account/CLAUDE.md`](src/Account/CLAUDE.md)
-- **User** (CRUD) — authentication, credentials → [`src/User/CLAUDE.md`](src/User/CLAUDE.md)
-- **Transaction** (CRUD) — orchestrated by Account's `TransferMoneySaga` → [`src/Transaction/CLAUDE.md`](src/Transaction/CLAUDE.md)
-- **Notification** (CRUD) — consumes Integration Events → [`src/Notification/CLAUDE.md`](src/Notification/CLAUDE.md)
-- **Shared Kernel** — value objects, event infrastructure, event store → [`src/Shared/CLAUDE.md`](src/Shared/CLAUDE.md)
+- **Account** (Event Sourced) — balances, deposit/withdraw/transfer, currency rules → [`src/Account/AGENTS.md`](src/Account/AGENTS.md)
+- **User** (CRUD) — authentication, credentials → [`src/User/AGENTS.md`](src/User/AGENTS.md)
+- **Transaction** (CRUD) — orchestrated by Account's `TransferMoneySaga` → [`src/Transaction/AGENTS.md`](src/Transaction/AGENTS.md)
+- **Notification** (CRUD) — consumes Integration Events → [`src/Notification/AGENTS.md`](src/Notification/AGENTS.md)
+- **Shared Kernel** — value objects, event infrastructure, event store → [`src/Shared/AGENTS.md`](src/Shared/AGENTS.md)
 
 ## Cross-cutting
 

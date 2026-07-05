@@ -50,8 +50,8 @@ make phpstan        # Static analysis
 **Domain / architecture questions** start at [`ARCHITECTURE.md`](ARCHITECTURE.md)
 — the orchestrator that indexes each bounded context and links the domain
 reference in `docs/` (bounded contexts, event catalog, CQRS split, ADRs). Each
-`src/{Context}/` also has a local `CLAUDE.md` (auto-loaded when working in that
-tree) with its essentials and pointers into `docs/`.
+`src/{Context}/` also has a local `AGENTS.md` (auto-loaded when working in that
+tree via a thin `CLAUDE.md` import) with its essentials and pointers into `docs/`.
 
 **Operational reference:**
 - [`docs/docker.md`](docs/docker.md) — Docker setup, per-platform quick start, service ports, make/compose commands, Xdebug, backup/restore
