@@ -10,5 +10,13 @@ Use non-mutating commands for frontend validation.
 
 ```bash
 npm run lint
+```
+
+## Artifact-Generating Checks
+
+These commands create generated artifacts and should be run only when those
+artifacts are intended.
+
+```bash
 npm run build
 ```

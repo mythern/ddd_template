@@ -30,7 +30,6 @@ separately and should only be run when file changes are intended.
 make test                # All tests
 make test-unit           # Unit tests only (tests/Unit/)
 make test-integration    # Integration tests only (tests/Integration/)
-make test-coverage       # HTML coverage report in var/coverage/
 
 # Run a single test file or method
 docker compose exec php vendor/bin/phpunit tests/Unit/Account/Domain/Entity/AccountTest.php
@@ -39,6 +38,15 @@ docker compose exec php vendor/bin/phpunit --filter testMethodName
 # Code quality
 make cs-check       # Check coding standards without changing files
 make phpstan        # Static analysis
+```
+
+## Artifact-Generating Checks
+
+These commands create generated artifacts and should be run only when those
+artifacts are intended.
+
+```bash
+make test-coverage       # HTML coverage report in var/coverage/
 ```
 
 ## Mutating Fix Commands
